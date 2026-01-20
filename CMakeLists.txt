@@ -11,16 +11,16 @@ find_package(OpenGL REQUIRED)
 find_package(glfw3 REQUIRED)
 find_package(glm REQUIRED)
 
-file(GLOB_RECURSE PROJECT_FILES
-        "src/*.cpp"
-        "src/*.c"
-        "include/*.hpp"
-        "include/*.h"
-        "external/*.c"
-        "external/*.h"
+set(ENGINE_SOURCES
+        src/main.cpp
+        src/core/Engine.cpp
+        src/core/Window.cpp
+        src/renderer/WallRenderer.cpp
+        src/renderer/Shader.cpp
+        external/glad.c
 )
 
-add_executable(DoomDays ${PROJECT_FILES})
+add_executable(DoomDays ${ENGINE_SOURCES})
 
 target_include_directories(DoomDays PRIVATE
         include

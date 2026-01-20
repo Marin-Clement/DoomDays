@@ -2,7 +2,8 @@
 // Created by Clément Marin on 20/01/2026.
 //
 
-#include "../../include/renderer/WallRenderer.hpp"
+#include "renderer/WallRenderer.hpp"
+#include <cstddef>
 
 WallRenderer::WallRenderer() : VAO(0), VBO(0), vertexCount(0) {}
 
