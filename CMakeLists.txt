@@ -3,27 +3,31 @@ project(DoomDays)
 
 set(CMAKE_CXX_STANDARD 20)
 
-include_directories(include)
+if(APPLE)
+    list(APPEND CMAKE_PREFIX_PATH "/opt/homebrew" "/usr/local")
+endif()
+
+find_package(OpenGL REQUIRED)
+find_package(glfw3 REQUIRED)
+
+include_directories(
+        include
+        external/include
+        ${GLFW_INCLUDE_DIRS}
+)
 
 set(SOURCE_FILES
         src/main.cpp
         external/glad.c
 )
 
-if(APPLE)
-    include_directories(/opt/homebrew/include)
-    include_directories(/usr/local/include)
-endif()
-
 add_executable(DoomDays ${SOURCE_FILES})
 
-find_package(OpenGL REQUIRED)
-find_package(glfw3 REQUIRED)
-
-target_link_libraries(DoomDays PUBLIC
+target_link_libraries(DoomDays PRIVATE
         glfw
         ${OPENGL_LIBRARIES}
-        "-framework Cocoa"
-        "-framework IOKit"
-        "-framework CoreVideo"
 )
+
+if(APPLE)
+    target_link_libraries(DoomDays PRIVATE "-framework Cocoa" "-framework IOKit" "-framework CoreVideo")
+endif()
