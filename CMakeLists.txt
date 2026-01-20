@@ -9,25 +9,37 @@ endif()
 
 find_package(OpenGL REQUIRED)
 find_package(glfw3 REQUIRED)
+find_package(glm REQUIRED)
 
-include_directories(
+file(GLOB_RECURSE PROJECT_FILES
+        "src/*.cpp"
+        "src/*.c"
+        "include/*.hpp"
+        "include/*.h"
+        "external/*.c"
+        "external/*.h"
+)
+
+add_executable(DoomDays ${PROJECT_FILES})
+
+target_include_directories(DoomDays PRIVATE
         include
         external/include
         ${GLFW_INCLUDE_DIRS}
+        ${GLM_INCLUDE_DIRS}
 )
-
-set(SOURCE_FILES
-        src/main.cpp
-        external/glad.c
-)
-
-add_executable(DoomDays ${SOURCE_FILES})
 
 target_link_libraries(DoomDays PRIVATE
         glfw
+        glm::glm
         ${OPENGL_LIBRARIES}
 )
 
 if(APPLE)
-    target_link_libraries(DoomDays PRIVATE "-framework Cocoa" "-framework IOKit" "-framework CoreVideo")
+    target_link_libraries(DoomDays PRIVATE
+            "-framework Cocoa"
+            "-framework IOKit"
+            "-framework CoreVideo"
+            "-framework OpenGL"
+    )
 endif()
